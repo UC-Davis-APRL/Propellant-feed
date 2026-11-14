@@ -148,11 +148,14 @@ while converganceDiff > 0.001:
     prevN2TankPressure = N2TankPressureInit
     counter += 1
 
+print(f"nitrogen_tank_temp: {N2TankTempFinal}")
+
 print(f"interations: {counter}")
 
 print("Nitrogen Tank Pressure: " + str(round(N2TankPressureInit/6894.76,2)) + " psi")
 
 print(f"lox tank pressure: {loxTankPressure/6894.76}")
 print(f"scfm of lox side nitrogen: {SCFM_nitrogen_LOX_side}")
+print(f"lox side volumetric flow rate: {volFlow_LOX}")
 #print(volume_kero / RK(keroTankPressure,298))
 #print(volume_LOX / RK(loxTankPressure,90))#isothermal assumption may not be correct and we may need to use a lower temperature)
