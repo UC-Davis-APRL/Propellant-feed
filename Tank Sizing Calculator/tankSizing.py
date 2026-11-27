@@ -69,7 +69,8 @@ volFlow_LOX = massflow_LOX/density_LOX #m^3/s
 SCFM_nitrogen_LOX_side = volFlow_LOX * loxTankPressure/(101325) *3* 2118.88 #convert to standard cubic feet per minute
 SCFM_nitrogen_Kero_side = volFlow_kero * keroTankPressure/(101325) * 2118.88 
 
-print(SCFM_nitrogen_LOX_side)
+print(f"LOX Volumetric Flow (SCFM): {SCFM_nitrogen_LOX_side}")
+print(f"Kerosene Volumetric Flow (SCFM): {SCFM_nitrogen_Kero_side}")
 
 ####################################
 #regulator flow curve interpolation#
@@ -100,8 +101,8 @@ upstreamLOXPress = getInlet873(loxTankPressure/6894.76,SCFM_nitrogen_LOX_side)[0
 upstreamKeroPress = getInlet873(keroTankPressure/6894.76,SCFM_nitrogen_Kero_side)[0] 
 
 
-print("upstream lox pressure: " + str(upstreamLOXPress))
-print(f"upstream kero pressure: {upstreamKeroPress}")
+print("upstream lox pressure: " + str(upstreamLOXPress) + " psi")
+print(f"upstream kero pressure: {upstreamKeroPress} psi")
 
 def RK(pressure,temperature):
     def func(x,*args):
@@ -148,14 +149,13 @@ while converganceDiff > 0.001:
     prevN2TankPressure = N2TankPressureInit
     counter += 1
 
-print(f"nitrogen_tank_temp: {N2TankTempFinal}")
+print(f"nitrogen_tank_temp: {N2TankTempFinal} K")
 
-print(f"interations: {counter}")
+print(f"iterations: {counter}")
 
 print("Nitrogen Tank Pressure: " + str(round(N2TankPressureInit/6894.76,2)) + " psi")
 
-print(f"lox tank pressure: {loxTankPressure/6894.76}")
-print(f"scfm of lox side nitrogen: {SCFM_nitrogen_LOX_side}")
-print(f"lox side volumetric flow rate: {volFlow_LOX}")
+print(f"lox tank pressure: {loxTankPressure/6894.76} psi")
+print(f"lox side volumetric flow rate: {volFlow_LOX} m^3/s")
 #print(volume_kero / RK(keroTankPressure,298))
 #print(volume_LOX / RK(loxTankPressure,90))#isothermal assumption may not be correct and we may need to use a lower temperature)
